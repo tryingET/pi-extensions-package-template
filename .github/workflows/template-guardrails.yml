@@ -27,7 +27,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           repository: tryingET/pi-extensions
-          ref: e855d07799f7984770d8a7ce25fc8ebabe1b7e64
+          ref: fd1fea188e4bc52388b38f87e53d0207e5c99841
           path: .owner/pi-extensions
 
       - uses: actions/setup-python@v6

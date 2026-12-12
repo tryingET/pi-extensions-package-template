@@ -163,7 +163,7 @@ for npm_version in 11.13.0 12.0.2; do
   fi
 done
 
-pinned_pi_extensions_ref="e855d07799f7984770d8a7ce25fc8ebabe1b7e64"
+pinned_pi_extensions_ref="fd1fea188e4bc52388b38f87e53d0207e5c99841"
 for workflow in .github/workflows/template-guardrails.yml .github/workflows/publish.yml; do
   if ! grep -q "$pinned_pi_extensions_ref" "$workflow"; then
     fail "$workflow must pin the pi-extensions validation owner to $pinned_pi_extensions_ref"
