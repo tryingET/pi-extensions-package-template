@@ -108,17 +108,17 @@ It creates a temporary `.npmrc`, runs publish, waits for registry propagation (3
 
 ```bash
 # token from 1Password CLI
-npm-bootstrap-publish --project ~/programming/pi-extensions/pi-evalset-lab --op op://dev/npm-publish/token
+npm-bootstrap-publish --project ~/ai-society/softwareco/owned/pi-extensions/packages/pi-vault-client --op op://dev/npm-publish/token
 
 # token from env var
-NPM_TOKEN=... npm-bootstrap-publish --project ~/programming/pi-extensions/pi-evalset-lab
+NPM_TOKEN=... npm-bootstrap-publish --project ~/ai-society/softwareco/owned/pi-extensions/packages/pi-vault-client
 ```
 
 You can run it without global install too:
 
 ```bash
 npm exec --yes --package @tryinget/pi-extensions-package-template -- \
-  npm-bootstrap-publish --project ~/programming/pi-extensions/pi-evalset-lab --op op://dev/npm-publish/token
+  npm-bootstrap-publish --project ~/ai-society/softwareco/owned/pi-extensions/packages/pi-vault-client --op op://dev/npm-publish/token
 ```
 
 ## Local shell shortcut (maintainer convenience)
@@ -139,7 +139,7 @@ npmbp --op op://dev/npm-publish/token
 npmbp-dry --op op://dev/npm-publish/token
 
 # explicit project path
-npmbp ~/programming/pi-extensions/pi-evalset-lab --op op://dev/npm-publish/token
+npmbp ~/ai-society/softwareco/owned/pi-extensions/packages/pi-vault-client --op op://dev/npm-publish/token
 ```
 
 ## Compatibility wrapper

@@ -259,7 +259,7 @@ JSON
     npm_config_prefix="$TEST_NPM_PREFIX" \
     NPM_CONFIG_CACHE="$TEST_NPM_CACHE" \
     npm_config_cache="$TEST_NPM_CACHE" \
-    pi install "$PACKAGE_SPEC"
+    pi install "$PACKAGE_SPEC" </dev/null
 
   echo "== verify tarball package recorded in isolated settings"
   TEST_AGENT_DIR="$TEST_AGENT_DIR" PACKAGE_SPEC="$PACKAGE_SPEC" node <<'NODE'
