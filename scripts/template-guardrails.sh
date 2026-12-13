@@ -43,6 +43,7 @@ required_root_files=(
   "scripts/npm-pack-json.mjs"
   "scripts/fixture-npm-isolation.sh"
   "scripts/fixture-npm-isolation.test.sh"
+  "scripts/prepare-monorepo-host.sh"
   "scripts/pi-host-contract-parity.mjs"
   "scripts/npm-pack-json.test.mjs"
   "copier-template/scripts/npm-pack-json.mjs"
@@ -74,6 +75,7 @@ required_executables=(
   "scripts/npm-pack-json.mjs"
   "scripts/fixture-npm-isolation.sh"
   "scripts/fixture-npm-isolation.test.sh"
+  "scripts/prepare-monorepo-host.sh"
   "scripts/pi-host-contract-parity.mjs"
   "copier-template/scripts/npm-pack-json.mjs"
 )

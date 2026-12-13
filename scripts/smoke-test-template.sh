@@ -4,6 +4,8 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # shellcheck source=fixture-npm-isolation.sh
 source "$ROOT_DIR/scripts/fixture-npm-isolation.sh"
+# shellcheck source=prepare-monorepo-host.sh
+source "$ROOT_DIR/scripts/prepare-monorepo-host.sh"
 TEMPLATE_SRC="${1:-$ROOT_DIR}"
 REPO_NAME="${SMOKE_REPO_NAME:-template-smoke}"
 COMMAND_NAME="${SMOKE_COMMAND_NAME:-template-smoke}"
@@ -54,56 +56,8 @@ if [[ "$SCAFFOLD_MODE" == "simple-package" ]]; then
 
   HOST_ROOT="$TMP_DIR/monorepo"
   DEST_DIR="$HOST_ROOT/$WORKSPACE_RELATIVE_PATH"
-  mkdir -p \
-    "$HOST_ROOT/scripts" \
-    "$(dirname "$DEST_DIR")"
-  for support_script in \
-    package-quality-gate.sh \
-    file-budget-audit.mjs \
-    validate-local-package-links.mjs \
-    npm-pack-json.mjs; do
-    cp "$PI_EXTENSIONS_ROOT/scripts/$support_script" "$HOST_ROOT/scripts/$support_script"
-  done
-  for optional_script in \
-    file-budget-exceptions.mjs \
-    tracked-files.mjs \
-    validate-test-source-dependencies.mjs \
-    validate-package-installs.mjs \
-    run-package-tests.mjs \
-    git-local-env.mjs \
-    test-lifetime-hook.mjs; do
-    if [[ -f "$PI_EXTENSIONS_ROOT/scripts/$optional_script" ]]; then
-      cp "$PI_EXTENSIONS_ROOT/scripts/$optional_script" "$HOST_ROOT/scripts/$optional_script"
-    fi
-  done
-  if [[ -d "$PI_EXTENSIONS_ROOT/scripts/pi-host-compatibility-canary" ]]; then
-    cp -R \
-      "$PI_EXTENSIONS_ROOT/scripts/pi-host-compatibility-canary" \
-      "$HOST_ROOT/scripts/pi-host-compatibility-canary"
-  fi
-  if [[ -f "$PI_EXTENSIONS_ROOT/policy/pi-host-compatibility-canary.json" ]]; then
-    mkdir -p "$HOST_ROOT/policy"
-    # Align only the disposable synthetic host's canary current host version to
-    # the template's own Pi host contract (contract/pi-host-contract.json).
-    node - \
-      "$ROOT_DIR/contract/pi-host-contract.json" \
-      "$PI_EXTENSIONS_ROOT/policy/pi-host-compatibility-canary.json" \
-      "$HOST_ROOT/policy/pi-host-compatibility-canary.json" <<'NODE'
-const fs = require("node:fs");
-const [contractPath, sourcePolicyPath, targetPolicyPath] = process.argv.slice(2);
-const contract = JSON.parse(fs.readFileSync(contractPath, "utf8"));
-const policy = JSON.parse(fs.readFileSync(sourcePolicyPath, "utf8"));
-if (policy?.profiles?.current?.host && typeof contract?.devTestFloor === "string" && contract.devTestFloor) {
-  policy.profiles.current.host.version = contract.devTestFloor;
-  if (typeof policy.hostPackage === "string" && policy.hostPackage) {
-    policy.profiles.current.host.reviewAnchor = `npm:${policy.hostPackage}@${contract.devTestFloor}`;
-  }
-}
-fs.writeFileSync(targetPolicyPath, `${JSON.stringify(policy, null, 2)}\n`);
-NODE
-  fi
-  chmod +x "$HOST_ROOT/scripts/package-quality-gate.sh"
-  git -C "$HOST_ROOT" init -q
+  mkdir -p "$(dirname "$DEST_DIR")"
+  prepare_monorepo_host "$HOST_ROOT" "$PI_EXTENSIONS_ROOT" "$ROOT_DIR"
 fi
 
 cleanup() {
